@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - MyFinance</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #6d5dfc, #9f7aea, #ec4899);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .login-container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .login-header h1 {
+      color: #1f2937;
+      margin-bottom: 10px;
+    }
+
+    .login-header p {
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #374151;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #6d5dfc;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 14px;
+      background: #6d5dfc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-login:hover {
+      background: #5b4bd4;
+    }
+
+    .divider {
+      text-align: center;
+      margin: 25px 0;
+      color: #9ca3af;
+      font-size: 14px;
+    }
+
+    .quick-login {
+      display: grid;
+      gap: 10px;
+    }
+
+    .quick-login-btn {
+      padding: 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quick-login-btn:hover {
+      border-color: #6d5dfc;
+      background: #f9fafb;
+    }
+
+    .quick-login-btn .role-badge {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-admin {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-user {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .info-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-size: 13px;
+      color: #166534;
+    }
+
+    .info-box ul {
+      margin-top: 10px;
+      margin-left: 20px;
+    }
+
+    .info-box li {
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-header">
+      <h1>data keuangan</h1>
+    </div>
+    <div class="divider">pilih login</div>
+
+    <div class="quick-login">
+      <button class="quick-login-btn" onclick="quickLogin('admin', 'Admin')">
+        <span><strong>Admin</strong></span>
+        <span class="role-badge badge-admin">ADMIN</span>
+      </button>
+      <button class="quick-login-btn" onclick="quickLogin('user1', 'User 1')">
+        <span><strong>User 1</strong></span>
+        <span class="role-badge badge-user">USER</span>
+      </button>
+      <button class="quick-login-btn" onclick="quickLogin('user2', 'User 2')">
+        <span><strong>User 2</strong></span>
+        <span class="role-badge badge-user">USER</span>
+      </button>
+    </div>
+    <div class="divider">atau login manual</div>  
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required>
+      </div>
+      <div class="form-group">
+        <label for="role">Role</label>
+        <select id="role" required>
+          <option value="admin">Admin</option>
+          <option value="user">User</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-login">Login</button>
+    </form>   
+    <div class="info-box">
+      <strong>Info Akun Default:</strong>
+      <ul>
+        <li><strong>Admin:</strong> Username: admin | Password: admin123</li>
+        <li><strong>User 1:</strong> Username: user1 | Password: user123</li>
+        <li><strong>User 2:</strong> Username: user2 | Password: user123</li>
+      </ul>
+    </div>
+  </div>  
+  
+  <script>
+    // Default accounts untuk demo
+    const accounts = {
+      'admin': { password: 'admin123', role: 'admin', name: 'Admin' },
+      'user1': { password: 'user123', role: 'user', name: 'User 1' },
+      'user2': { password: 'user123', role: 'user', name: 'User 2' }
+    };
+
+    // Login form handler
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const role = document.getElementById('role').value;
+
+      // Validasi
+      if (accounts[username] && accounts[username].password === password) {
+        if (accounts[username].role === role) {
+          doLogin(username, accounts[username].name, role);
+        } else {
+          alert('Role tidak sesuai dengan akun!');
+        }
+      } else {
+        alert('Username atau password salah!');
+      }
+    });
+
+    // Quick login function
+    window.quickLogin = function(username, name) {
+      const account = accounts[username];
+      if (account) {
+        doLogin(username, name, account.role);
+      }
+    };
+
+    // Do login
+    function doLogin(username, name, role) {
+      localStorage.setItem('isLoggedIn', 'true');
+      localStorage.setItem('username', name);
+      localStorage.setItem('role', role);
+      
+      alert(`Berhasil login sebagai ${name} (${role.toUpperCase()})`);
+      window.location.href = 'index.html';
+    }
+
+    // Check if already logged in
+    if (localStorage.getItem('isLoggedIn') === 'true') {
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

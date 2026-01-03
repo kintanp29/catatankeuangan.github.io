@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Keuangan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <h1>Catatan Keuangan Kolaboratif</h1>
+      <div>
+        <span id="roleText"></span>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard">
+
+      <!-- KIRI -->
+      <div class="main-content">
+
+        <!-- STAT CARD -->
+        <section class="stats">
+          <div class="stat-card purple">
+            <span>💎 Saldo</span>
+            <strong id="saldo">Rp 0</strong>
+          </div>
+
+          <div class="stat-card green">
+            <span>📈 Pemasukan</span>
+            <strong id="totalPemasukan">Rp 0</strong>
+          </div>
+
+          <div class="stat-card orange">
+            <span>📉 Pengeluaran</span>
+            <strong id="totalPengeluaran">Rp 0</strong>
+          </div>
+        </section>
+
+        <!-- FORM TRANSAKSI -->
+        <section class="form-section">
+          <h3>➕ Tambah Transaksi</h3>
+          <form id="transactionForm">
+            <input type="date" id="tanggal" required>
+
+            <select id="tipe" required>
+              <option value="masuk">💵 Pemasukan</option>
+              <option value="keluar">💸 Pengeluaran</option>
+            </select>
+
+            <input type="text" id="kategori" placeholder="Kategori (misal: Gaji, Belanja)" required>
+
+            <input type="number" id="jumlah" placeholder="Jumlah (Rp)" min="1" required>
+
+            <button type="submit">➕ Tambah Transaksi</button>
+            <button type="button" onclick="exportExcel()">⬇️ Export Excel</button>
+          </form>
+        </section>
+
+        <!-- CHARTS -->
+        <section class="chart-section">
+          <h3>📊 Grafik Saldo Bulanan</h3>
+          <canvas id="saldoChart" height="120"></canvas>
+        </section>
+
+      </div>
+
+      <!-- KANAN -->
+      <div class="sidebar-right">
+        <!-- RIWAYAT TRANSAKSI -->
+        <section class="list">
+          <h3>📜 Riwayat Transaksi (Semua User)</h3>
+          <div id="transactionContainer"></div>
+        </section>
+
+        <!-- CHAT PANEL -->
+        <section class="chat-panel">
+          <div class="chat-header">
+            <h3>💬 Chat Real-time</h3>
+            <div class="online-indicator">
+              <span class="online-dot"></span>
+              <span>Online</span>
+            </div>
+          </div>
+          <div class="chat-messages" id="chatMessages"></div>
+          <div class="chat-input-container">
+            <input type="text" id="chatInput" placeholder="Ketik pesan..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+            <button onclick="sendChatMessage()">Kirim</button>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
